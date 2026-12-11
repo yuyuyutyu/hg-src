@@ -657,7 +657,29 @@ def build_adapter(url, engine="auto", api=None, list_url=None, detail_url=None,
     if search_url:
         adapter["search"] = search_url
 
-    # 分类补齐
+    # 分类补齐（接口偶发只回几个分类：重试 + 与列表里的 type 合并）
+    if adapter["engine"] in ("maccms", "xml"):
+        api = adapter.get("api") or ""
+        sep = "&" if "?" in api else "?"
+        if len(adapter.get("classes") or []) < 8:
+            best = list(adapter.get("classes") or [])
+            for _ in range(2):
+                text, _, _, _ = http_get(api + sep + "ac=list", timeout=12, referer=origin + "/")
+                got = _classes_of(try_json(text or ""))
+                if len(got) > len(best):
+                    best = got
+                if len(best) >= 8:
+                    break
+            if len(best) < 8:
+                text, _, _, _ = http_get(api + sep + "ac=videolist&pg=1", timeout=12,
+                                         referer=origin + "/")
+                seen = {c["id"] for c in best}
+                for c in _types_from_list(try_json(text or "")):
+                    if c["id"] not in seen:
+                        best.append(c)
+                        seen.add(c["id"])
+            adapter["classes"] = best
+
     if not adapter.get("classes"):
         if adapter["engine"] in ("maccms", "xml"):
             api = adapter["api"]
@@ -770,7 +792,7 @@ def build_manifest(adapter, opts):
     slug = slugify(netloc)
     classes = adapter.get("classes") or [{"id": "1", "name": "全部"}]
     channels = [{"id": str(c["id"]), "label": c["name"], "kind": "video", "sorts": ["latest"]}
-                for c in classes[:60]]
+                for c in classes[:24]]
     media_hosts = media_hosts_of(adapter)
     publish_hosts = []
     for u in opts.update_urls:
