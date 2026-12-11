@@ -612,7 +612,8 @@ function channels() {
   } else {
     classes = (CFG.classes || []).slice();
   }
-  return classes.map(function (c) {
+  const limit = Number(CFG.maxChannels) > 0 ? Number(CFG.maxChannels) : 24;
+  return classes.slice(0, limit).map(function (c) {
     return { id: c.id, name: c.name, kind: "video", sorts: ["latest"] };
   });
 }
