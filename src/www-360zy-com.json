@@ -301,6 +301,174 @@
           "sorts": [
             "latest"
           ]
+        },
+        {
+          "id": "32",
+          "label": "海外剧",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "33",
+          "label": "泰国剧",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "34",
+          "label": "大陆综艺",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "35",
+          "label": "港台综艺",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "36",
+          "label": "日韩综艺",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "37",
+          "label": "欧美综艺",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "38",
+          "label": "国产动漫",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "39",
+          "label": "欧美动漫",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "40",
+          "label": "日韩动漫",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "41",
+          "label": "足球",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "42",
+          "label": "篮球",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "43",
+          "label": "未分类",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "45",
+          "label": "西部片",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "46",
+          "label": "爽文短剧",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "47",
+          "label": "现代都市",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "48",
+          "label": "脑洞悬疑",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "49",
+          "label": "年代穿越",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "50",
+          "label": "古装仙侠",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "51",
+          "label": "反转爽剧",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "52",
+          "label": "女频恋爱",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
+        },
+        {
+          "id": "53",
+          "label": "成长逆袭",
+          "kind": "video",
+          "sorts": [
+            "latest"
+          ]
         }
       ]
     }
