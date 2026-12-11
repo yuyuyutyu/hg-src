@@ -7,8 +7,8 @@
 | 源 | 分类数 | 导入地址 |
 |---|---|---|
 | 非凡资源 | 31 | `https://fastly.jsdelivr.net/gh/yuyuyutyu/hg-src@main/src/api-ffzyapi-com.json` |
-| 无尽资源 | 63 | `https://fastly.jsdelivr.net/gh/yuyuyutyu/hg-src@main/src/api-wujinapi-me.json` |
 | 360 资源 | 51 | `https://fastly.jsdelivr.net/gh/yuyuyutyu/hg-src@main/src/www-360zy-com.json` |
+| 白丁资源 | 54 | `https://fastly.jsdelivr.net/gh/yuyuyutyu/hg-src@main/src/api-apibdzy-com.json` |
 
 同一条源有 4 条 CDN 线路，哪条通用哪条（把域名换掉即可）：
 
@@ -23,7 +23,7 @@ https://jsd.onmicrosoft.cn/gh/yuyuyutyu/hg-src@main/src/<文件名>.json
 
 ## 每个源里有什么
 
-- `manifest.catalog.channels`：该站真实分类（31 / 51 / 63 个，采集接口返回什么就是什么）
+- `manifest.catalog.channels`：该站真实分类（31 / 51 / 54 个，采集接口返回什么就是什么）
 - `capabilities`：home / search / detail / playback(hls+mp4) / lines 全开
 - `network.origins`：站点主域 + `www` 变体；`mediaOrigins`：图片 CDN 与 m3u8 域名（探详情时抓的）
 - `code`：`engine.js` 运行时，`maccms` 引擎直连采集接口，不走网页解析，字段全、速度快
