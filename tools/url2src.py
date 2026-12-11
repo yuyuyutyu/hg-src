@@ -770,7 +770,7 @@ def build_manifest(adapter, opts):
     slug = slugify(netloc)
     classes = adapter.get("classes") or [{"id": "1", "name": "全部"}]
     channels = [{"id": str(c["id"]), "label": c["name"], "kind": "video", "sorts": ["latest"]}
-                for c in classes[:30]]
+                for c in classes[:60]]
     media_hosts = media_hosts_of(adapter)
     publish_hosts = []
     for u in opts.update_urls:
