@@ -159,7 +159,15 @@ function queryAll(root, selector) {
 }
 
 function httpSync(url, opt) {
-  const args = ["-sS", "-L", "--max-time", "25", "-A", "url2src-test", url];
+  const args = ["-sS", "-L", "--max-time", "25", url];
+  const headers = (opt && opt.headers) || {};
+  let hasUA = false;
+  for (const k of Object.keys(headers)) {
+    if (headers[k] === undefined || headers[k] === null || headers[k] === "") continue;
+    if (k.toLowerCase() === "user-agent") hasUA = true;
+    args.unshift("-H", k + ": " + headers[k]);
+  }
+  if (!hasUA) args.unshift("-A", "url2src-test");
   try {
     const out = execFileSync("curl", args, { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
     return { ok: true, status: 200, text: out, headers: {} };
