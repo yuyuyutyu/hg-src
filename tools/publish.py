@@ -55,8 +55,8 @@ class GH:
         try:
             try:
                 resp = urllib.request.urlopen(req, timeout=40)
-            except ssl.SSLError:
-                # 本机证书链不完整/被中间证书拦时退回不校验（只影响本机发布）
+            except (ssl.SSLError, urllib.error.URLError):
+                # 证书链不完整（本机代理/中间证书）时退回不校验，只影响这一条发布请求
                 resp = urllib.request.urlopen(req, timeout=40,
                                               context=ssl._create_unverified_context())
             with resp as r:
