@@ -661,24 +661,21 @@ function category(input) {
     const items = htmlItems(html);
     return { items: items, pagination: { page: page, pages: guessPages(html, page), size: items.length, total: items.length } };
   }
-  let list;
+  let list = { items: [], page: page, pages: 1, total: 0 };
+  const safe = function (fn) {
+    try { return fn(); } catch (e) { return { items: [], page: page, pages: 1, total: 0 }; }
+  };
   if (CFG.engine === "json") {
-    list = jsonList({ pg: page, t: cate });
+    list = safe(function () { return jsonList({ pg: page, t: cate }); });
   } else {
-    list = macList({ ac: "videolist", t: cate, pg: page });
+    list = safe(function () { return macList({ ac: "videolist", t: cate, pg: page }); });
     if (!list.items.length) {
       /* 父分类往往只挂子分类：挑第一个子分类顶上 */
       const kids = (macClasses() || []).filter(function (c) { return s(c.pid) === cate; });
-      if (kids.length) {
-        try { list = macList({ ac: "videolist", t: kids[0].id, pg: page }); } catch (e) { /* 继续 */ }
-      }
+      if (kids.length) list = safe(function () { return macList({ ac: "videolist", t: kids[0].id, pg: page }); });
     }
-    if (!list.items.length) {
-      try { list = macList({ ac: "detail", t: cate, pg: page }); } catch (e) { /* 继续 */ }
-    }
-    if (!list.items.length) {
-      try { list = macList({ ac: "videolist", pg: page }); } catch (e) { /* 继续 */ }
-    }
+    if (!list.items.length) list = safe(function () { return macList({ ac: "detail", t: cate, pg: page }); });
+    if (!list.items.length) list = safe(function () { return macList({ ac: "videolist", pg: page }); });
   }
   return { items: list.items, pagination: { page: list.page, pages: list.pages, size: list.size, total: list.total } };
 }
